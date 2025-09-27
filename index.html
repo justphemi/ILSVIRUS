@@ -1,0 +1,2772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ILS VIRUS</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --correct-color: #2ecc71;
+            --incorrect-color: #e74c3c;
+            --background-color: #f9f9f9;
+            --card-color: #ffffff;
+            --text-color: #333333;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .progress-container {
+            margin: 20px 0;
+            background-color: #e0e0e0;
+            border-radius: 20px;
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .question-container {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .question-number {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        .answer-explanation {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid var(--primary-color);
+            font-size: 0.95rem;
+        }
+
+        .answer-explanation strong {
+            color: var(--primary-color);
+        }
+
+        @media (min-width: 768px) {
+            .options-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background-color: #f0f0f0;
+        }
+
+        .option.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .option.correct {
+            border-color: var(--correct-color);
+            background-color: rgba(46, 204, 113, 0.1);
+        }
+
+        .option.incorrect {
+            border-color: var(--incorrect-color);
+            background-color: rgba(231, 76, 60, 0.1);
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: var(--border-radius);
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .results-container {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+
+        .summary {
+            margin: 20px 0;
+        }
+
+        .review-section {
+            margin-top: 30px;
+        }
+
+        .review-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            background-color: #f8f9fa;
+        }
+
+        .review-question {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .review-answer {
+            margin-top: 5px;
+        }
+
+        .correct-answer {
+            color: var(--correct-color);
+        }
+
+        .incorrect-answer {
+            color: var(--incorrect-color);
+        }
+
+        .batch-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .batch-btn {
+            padding: 8px 15px;
+            background-color: #ecf0f1;
+            color: var(--text-color);
+            border: 1px solid #bdc3c7;
+        }
+
+        .batch-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ILS VIRUS</h1>
+            <p>BY !DEFINED</p>
+        </header>
+
+        <div class="batch-selector" style="display: none;">
+            <button class="batch-btn" data-batch="A">Batch A (1-25)</button>
+            <button class="batch-btn" data-batch="B">Batch B (26-50)</button>
+            <button class="batch-btn" data-batch="C">Batch C (51-75)</button>
+            <button class="batch-btn" data-batch="D">Batch D (76-100)</button>
+            <button class="batch-btn" data-batch="E">Batch E (101-125)</button>
+            <button class="batch-btn" data-batch="F">Batch F (126-150)</button>
+            <button class="batch-btn" data-batch="G">Batch G (151-175)</button>
+            <button class="batch-btn" data-batch="H">Batch H (176-200)</button>
+            <button class="batch-btn" data-batch="all">All Questions</button>
+        </div>
+
+        <div class="quiz-info">
+            <span>Question: <span id="current-question">1</span> of <span id="total-questions">200</span></span>
+            <span>Score: <span id="score">0</span>/<span id="max-score">200</span></span>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="question-container">
+            <div class="question-number">Question <span id="question-number">1</span>:</div>
+            <div class="question-text" id="question-text"></div>
+            <div class="options-container" id="options-container"></div>
+            <div class="navigation-buttons">
+                <button id="prev-btn" disabled>Previous</button>
+                <button id="next-btn">Next</button>
+                <button id="submit-btn" style="display: none;">Submit Quiz</button>
+            </div>
+        </div>
+
+        <div class="results-container" id="results-container">
+            <div class="results-header">
+                <h2>Quiz Results</h2>
+                <div class="score" id="final-score">0/200</div>
+                <p id="result-message"></p>
+            </div>
+            <div class="summary">
+                <p><strong>Correct Answers:</strong> <span id="correct-count">0</span></p>
+                <p><strong>Incorrect Answers:</strong> <span id="incorrect-count">0</span></p>
+                <p><strong>Percentage:</strong> <span id="percentage">0</span>%</p>
+            </div>
+            <div class="review-section">
+                <h3>Review Your Answers</h3>
+                <div id="review-answers"></div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button id="restart-btn">Restart Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data - all 200 questions
+        const quizData = [
+            // Batch A (Questions 1-25)
+            {
+                question: "What is the primary purpose of information literacy in today's world?",
+                options: [
+                    "To memorize facts from books",
+                    "To identify, locate, evaluate, and use information effectively",
+                    "To collect physical documents only",
+                    "To avoid using digital platforms"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "According to the course, how does developing information literacy skills help students?",
+                options: [
+                    "By limiting access to social media",
+                    "By distinguishing between credible and non-credible sources",
+                    "By reducing the need for research",
+                    "By focusing only on textbooks"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "What is information defined as in the course material?",
+                options: [
+                    "Unprocessed data",
+                    "Knowledge or facts about something, processed and organized",
+                    "Only visual content",
+                    "Opinions without context"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Which of the following is NOT one of the six types of information listed?",
+                options: [
+                    "Conceptual",
+                    "Empirical",
+                    "Procedural",
+                    "Visual"
+                ],
+                correctAnswer: 3
+            },
+            {
+                question: "What type of information is based on ideas, concepts, theories, or hypotheses?",
+                options: [
+                    "Empirical",
+                    "Conceptual",
+                    "Procedural",
+                    "Policy"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Empirical information is obtained through:",
+                options: [
+                    "Abstract notions",
+                    "Observation and experimentation",
+                    "Laws and regulations",
+                    "Directions or descriptions"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Which type of information describes how to carry out a procedure?",
+                options: [
+                    "Policy",
+                    "Directive",
+                    "Procedural",
+                    "Stimulatory"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "Policy information relates to:",
+                options: [
+                    "Provoking responses",
+                    "Laws, regulations, rules, and guidelines",
+                    "Observations",
+                    "Abstract beliefs"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "What category of information is based only on known and proven facts?",
+                options: [
+                    "Analytical",
+                    "Subjective",
+                    "Factual",
+                    "Objective"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "Analytical information involves:",
+                options: [
+                    "Known facts without interpretation",
+                    "Interpretation of factual data",
+                    "Personal opinions",
+                    "Biased viewpoints"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Subjective information is based on:",
+                options: [
+                    "Facts free from bias",
+                    "Someone's point of view or opinions",
+                    "Verifiable data",
+                    "Objective knowledge"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Objective information is theoretically:",
+                options: [
+                    "Based on bias",
+                    "Free from bias and based on facts",
+                    "Always subjective",
+                    "Limited to opinions"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "What are information sources?",
+                options: [
+                    "Only print media",
+                    "Origins, channels, or means from which individuals obtain data or knowledge",
+                    "Personal opinions",
+                    "Fictional stories"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Which of the following is an example of traditional information sources?",
+                options: [
+                    "Social media",
+                    "Books, journals, newspapers",
+                    "Databases",
+                    "Audio-visual content"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "The reliability of information from academic journals is generally:",
+                options: [
+                    "Low",
+                    "High",
+                    "Variable like social media",
+                    "Irrelevant"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Unpublished sources include:",
+                options: [
+                    "Books",
+                    "Personal communications or internal reports",
+                    "Newspapers",
+                    "Online platforms"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Primary sources provide:",
+                options: [
+                    "Interpretations of events",
+                    "Direct, original, or first-hand evidence",
+                    "Summaries of information",
+                    "Compilations from other sources"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Examples of primary sources include:",
+                options: [
+                    "Textbooks",
+                    "Diaries, letters, speeches",
+                    "Encyclopedia",
+                    "Review articles"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "In a library context, primary sources might include:",
+                options: [
+                    "Books analyzing historical events",
+                    "Manuscripts, archival materials",
+                    "General encyclopedias",
+                    "Periodicals"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Secondary sources:",
+                options: [
+                    "Provide direct evidence",
+                    "Interpret, analyze, or summarize primary sources",
+                    "Compile information from multiple sources",
+                    "Are original accounts"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Examples of secondary sources include:",
+                options: [
+                    "Original research articles",
+                    "Textbooks, encyclopedias",
+                    "Diaries",
+                    "Photographs"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Tertiary sources are:",
+                options: [
+                    "Original evidence",
+                    "Interpretations of primary sources",
+                    "Compilations and summaries from primary and secondary sources",
+                    "Direct accounts"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "Examples of tertiary sources include:",
+                options: [
+                    "Diaries",
+                    "Review articles",
+                    "Encyclopedias, dictionaries",
+                    "Speeches"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "Which type of information source in a library includes physical or digital volumes?",
+                options: [
+                    "Periodicals",
+                    "Books",
+                    "Digital Databases",
+                    "Government Publications"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Periodicals in a library refer to:",
+                options: [
+                    "Books",
+                    "Publications issued at regular intervals like journals",
+                    "Audio-visual materials",
+                    "Special collections"
+                ],
+                correctAnswer: 1
+            },
+            // Batch B (Questions 26-50)
+            {
+                question: "Examples of digital databases in libraries include:",
+                options: [
+                    "Census reports",
+                    "Research for Life (R4Life), JSTOR",
+                    "Handwritten manuscripts",
+                    "Educational DVDs"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Government publications in libraries include:",
+                options: [
+                    "Rare items",
+                    "Official records, reports, statistics",
+                    "Conference proceedings",
+                    "Videos"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Audio-visual materials in libraries include:",
+                options: [
+                    "Books",
+                    "Videos, sound recordings",
+                    "Maps",
+                    "Theses"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Special collections in libraries are:",
+                options: [
+                    "Common books",
+                    "Rare or unique items, often historical",
+                    "Newspapers",
+                    "Journals"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Grey literature includes:",
+                options: [
+                    "Textbooks",
+                    "Non-commercially published materials like theses",
+                    "Dictionaries",
+                    "Almanacs"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "An information literate individual can:",
+                options: [
+                    "Ignore information needs",
+                    "Determine the extent of information needed",
+                    "Avoid evaluating sources",
+                    "Use information without purpose"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Which is a type of information literacy?",
+                options: [
+                    "Media Literacy",
+                    "Procedural Literacy",
+                    "Empirical Literacy",
+                    "Directive Literacy"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Digital literacy involves:",
+                options: [
+                    "Awareness of diverse cultural contexts",
+                    "Ability to access and use information on computers",
+                    "Health decisions",
+                    "Library resources"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Cultural literacy is:",
+                options: [
+                    "Mastering library databases",
+                    "Awareness of diverse cultural contexts",
+                    "Research methodologies",
+                    "Visual images"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Health literacy is the ability to:",
+                options: [
+                    "Design research",
+                    "Make informed decisions about health",
+                    "Interpret visual images",
+                    "Use library catalogs"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Library literacy involves:",
+                options: [
+                    "Health information",
+                    "Mastering library resources and databases",
+                    "Cultural texts",
+                    "Visual design"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Research literacy includes:",
+                options: [
+                    "Understanding cultural practices",
+                    "Designing, conducting, and analyzing research",
+                    "Health decisions",
+                    "Library hours"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Visual literacy is the ability to:",
+                options: [
+                    "Access health information",
+                    "Read, write, interpret, and create visual images",
+                    "Use catalogs",
+                    "Conduct experiments"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "One function of information literacy is:",
+                options: [
+                    "Ignoring information needs",
+                    "Identifying information needs",
+                    "Avoiding ethical use",
+                    "Limiting communication"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Information retrieval in IL means:",
+                options: [
+                    "Assessing credibility",
+                    "Locating and accessing relevant information",
+                    "Integrating diverse information",
+                    "Adhering to legal standards"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Evaluating information in IL involves:",
+                options: [
+                    "Assessing credibility, relevance, accuracy",
+                    "Locating information",
+                    "Identifying needs",
+                    "Communicating information"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Synthesis and application in IL facilitates:",
+                options: [
+                    "Locating information",
+                    "Integrating diverse information for new insights",
+                    "Evaluating sources",
+                    "Ethical use"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Ethical use of information in IL includes:",
+                options: [
+                    "Ignoring plagiarism",
+                    "Proper citation and avoiding plagiarism",
+                    "Limiting access",
+                    "Bias assessment"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Communication as a function of IL improves:",
+                options: [
+                    "Problem solving",
+                    "Assimilating and sharing information",
+                    "Retrieval strategies",
+                    "Synthesis"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Problem solving in IL enhances:",
+                options: [
+                    "Communication",
+                    "Ability to identify problems and find solutions",
+                    "Retrieval",
+                    "Evaluation"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "One importance of IL is that it empowers:",
+                options: [
+                    "Only staff",
+                    "Staff and students to make informed decisions",
+                    "Governments",
+                    "Libraries"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "IL enhances academic success by:",
+                options: [
+                    "Reducing assignments",
+                    "Preparing for research and critical thinking",
+                    "Limiting information",
+                    "Avoiding decisions"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "IL supports informed decision making in:",
+                options: [
+                    "Health, finances, career",
+                    "Only academics",
+                    "Libraries only",
+                    "Social media only"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "IL promotes expansion of knowledge by:",
+                options: [
+                    "Limiting access",
+                    "Acquiring existing knowledge and new skills",
+                    "Ignoring sources",
+                    "Reducing communication"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "IL supports lifelong learning by:",
+                options: [
+                    "Encouraging continuous learning and adaptation",
+                    "Limiting to school",
+                    "Avoiding technology",
+                    "Reducing critical thinking"
+                ],
+                correctAnswer: 0
+            },
+            // Batch C (Questions 51-75)
+            {
+                question: "IL promotes critical thinking by:",
+                options: [
+                    "Analyzing information critically",
+                    "Memorizing facts",
+                    "Ignoring sources",
+                    "Limiting judgments"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "IL facilitates effective communication in:",
+                options: [
+                    "Written and verbal forms",
+                    "Only written",
+                    "Only verbal",
+                    "No forms"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Information literacy skills include identifying:",
+                options: [
+                    "Information needs",
+                    "Only sources",
+                    "Only evaluation",
+                    "Only organization"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Searching for information in IL skills involves:",
+                options: [
+                    "Knowing where to look and using tools",
+                    "Ignoring tools",
+                    "Avoiding archives",
+                    "Limiting to books"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Evaluating sources in IL skills means assessing:",
+                options: [
+                    "Credibility, relevance, accuracy",
+                    "Only accuracy",
+                    "Only relevance",
+                    "Only bias"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Organizing information in IL skills is:",
+                options: [
+                    "Sorting and structuring for clarity",
+                    "Ignoring structure",
+                    "Limiting to notes",
+                    "Avoiding use"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Using information ethically in IL skills includes:",
+                options: [
+                    "Ignoring copyright",
+                    "Respecting intellectual property",
+                    "Avoiding citation",
+                    "Plagiarizing"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Critical thinking in IL skills is:",
+                options: [
+                    "Analyzing to make informed decisions",
+                    "Memorizing",
+                    "Ignoring problems",
+                    "Limiting analysis"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Evaluation of information sources is part of:",
+                options: [
+                    "The research process",
+                    "Only writing",
+                    "Only reading",
+                    "Avoiding sources"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "When evaluating sources, consider the purpose and:",
+                options: [
+                    "Intended audience",
+                    "Only author",
+                    "Only date",
+                    "Only title"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Authority and credentials in evaluation involve:",
+                options: [
+                    "Who is the author/publisher",
+                    "Only date",
+                    "Only audience",
+                    "Only bias"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Objectivity and bias in evaluation check if information is:",
+                options: [
+                    "Objective or subjective",
+                    "Only factual",
+                    "Only analytical",
+                    "Only policy"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Accuracy and reliability in evaluation verify:",
+                options: [
+                    "Facts with other sources",
+                    "Only date",
+                    "Only author",
+                    "Only audience"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Peer review in evaluation indicates:",
+                options: [
+                    "Evaluation by experts",
+                    "General review",
+                    "Self-review",
+                    "No review"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Currency and timeliness consider:",
+                options: [
+                    "Publication date",
+                    "Only author",
+                    "Only bias",
+                    "Only audience"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Citations and references in evaluation examine:",
+                options: [
+                    "Trustworthy references",
+                    "Only date",
+                    "Only author",
+                    "Only format"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Formatting and professionalism in evaluation consider:",
+                options: [
+                    "Presentation and quality",
+                    "Only date",
+                    "Only bias",
+                    "Only audience"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Information literacy access refers to:",
+                options: [
+                    "Availability and ability to obtain IL resources",
+                    "Only physical access",
+                    "Only digital access",
+                    "Avoiding training"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Libraries play a role in IL access by providing:",
+                options: [
+                    "Resources and training",
+                    "Only books",
+                    "Only journals",
+                    "Only support"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Databases and online resources for IL access include:",
+                options: [
+                    "JSTOR, PubMed",
+                    "Only books",
+                    "Only manuscripts",
+                    "Only DVDs"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Internet for IL access provides:",
+                options: [
+                    "Search engines like Google",
+                    "Only libraries",
+                    "Only books",
+                    "Only journals"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Institutional resources for IL access include:",
+                options: [
+                    "Exclusive resources and subscriptions",
+                    "Only public databases",
+                    "Only books",
+                    "Only videos"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Education systems integrate IL through:",
+                options: [
+                    "Research skills courses",
+                    "Only libraries",
+                    "Only internet",
+                    "Only books"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Technology and digital divide affect IL access by:",
+                options: [
+                    "Availability of internet and devices",
+                    "Only libraries",
+                    "Only books",
+                    "Only journals"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Government policies on IL access include:",
+                options: [
+                    "Open access and digital literacy initiatives",
+                    "Only libraries",
+                    "Only books",
+                    "Only videos"
+                ],
+                correctAnswer: 0
+            },
+            // Batch D (Questions 76-100)
+            {
+                question: "Community engagement for IL access involves:",
+                options: [
+                    "NGOs and literacy workshops",
+                    "Only government",
+                    "Only libraries",
+                    "Only books"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "In conclusion, information literacy is fundamental in:",
+                options: [
+                    "Digital age for education and society",
+                    "Only libraries",
+                    "Only books",
+                    "Only journals"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "From module 2, what is the role of libraries in user education?",
+                options: [
+                    "To provide access to information resources",
+                    "Only to lend books",
+                    "Only to collect fines",
+                    "Only to organize shelves"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Academic libraries are:",
+                options: [
+                    "Affiliated with colleges or universities",
+                    "Public",
+                    "School",
+                    "Special"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Virtual libraries are:",
+                options: [
+                    "Physical buildings",
+                    "Digital libraries accessible online",
+                    "Only books",
+                    "Only journals"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Features of virtual/digital libraries include:",
+                options: [
+                    "Multi-media objects",
+                    "Only print books",
+                    "Only manuscripts",
+                    "Only DVDs"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Objectives of virtual libraries include:",
+                options: [
+                    "Promoting economic development",
+                    "Only physical access",
+                    "Only books",
+                    "Only journals"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Library user education is:",
+                options: [
+                    "Training users to use library resources",
+                    "Only lending books",
+                    "Only collecting fines",
+                    "Only organizing shelves"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Rationale for user education includes:",
+                options: [
+                    "Tremendous increase in publications",
+                    "Only physical books",
+                    "Only journals",
+                    "Only DVDs"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "The objective of user education program is to:",
+                options: [
+                    "Develop reader awareness",
+                    "Only lend books",
+                    "Only collect fines",
+                    "Only organize shelves"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Methods of user education include:",
+                options: [
+                    "Orientation week",
+                    "Only books",
+                    "Only journals",
+                    "Only DVDs"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Role of library in user education is:",
+                options: [
+                    "Collection development",
+                    "Only lending",
+                    "Only fines",
+                    "Only shelves"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Types of library resources include:",
+                options: [
+                    "Print and non-print",
+                    "Only print",
+                    "Only non-print",
+                    "Only digital"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Reference services are:",
+                options: [
+                    "Assistance by librarians to locate information",
+                    "Only lending",
+                    "Only fines",
+                    "Only shelves"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "From module 3, what is a search strategy?",
+                options: [
+                    "Planned approach to finding information",
+                    "Random searching",
+                    "Avoiding tools",
+                    "Limiting databases"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Importance of effective search strategy includes:",
+                options: [
+                    "Support for research",
+                    "Only time wasting",
+                    "Only frustration",
+                    "Only bias"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Search techniques include:",
+                options: [
+                    "Keyword searching",
+                    "Only random",
+                    "Only avoiding",
+                    "Only limiting"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Keyword searching is:",
+                options: [
+                    "Matching words or phrases to a topic",
+                    "Only subject",
+                    "Only phrase",
+                    "Only truncation"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Subject searching is:",
+                options: [
+                    "More specific, using controlled vocabulary",
+                    "Broad like keyword",
+                    "Only phrase",
+                    "Only wildcard"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Phrase searching uses:",
+                options: [
+                    "Quotation marks for exact sequence",
+                    "Only keywords",
+                    "Only subjects",
+                    "Only truncation"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Truncation uses:",
+                options: [
+                    "Asterisk to broaden search",
+                    "Only keywords",
+                    "Only subjects",
+                    "Only phrases"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Wildcard searching uses:",
+                options: [
+                    "Special characters for variations",
+                    "Only truncation",
+                    "Only Boolean",
+                    "Only filters"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Boolean operators include:",
+                options: [
+                    "AND, OR, NOT",
+                    "Only AND",
+                    "Only OR",
+                    "Only NOT"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "AND in Boolean:",
+                options: [
+                    "Narrows search",
+                    "Broadens search",
+                    "Excludes terms",
+                    "Phrases terms"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "OR in Boolean:",
+                options: [
+                    "Broadens search",
+                    "Narrows search",
+                    "Excludes terms",
+                    "Phrases terms"
+                ],
+                correctAnswer: 0
+            },
+            // Batch E (Questions 101-125)
+            {
+                question: "NOT in Boolean:",
+                options: [
+                    "Excludes terms",
+                    "Narrows search",
+                    "Broadens search",
+                    "Phrases terms"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Quotation marks in advanced Boolean:",
+                options: [
+                    "For exact phrases",
+                    "To exclude",
+                    "To broaden",
+                    "To truncate"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Parentheses in Boolean:",
+                options: [
+                    "Combine operators",
+                    "Only AND",
+                    "Only OR",
+                    "Only NOT"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Citation searching is to find:",
+                options: [
+                    "Articles cited by others",
+                    "Only new articles",
+                    "Only old articles",
+                    "Only books"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Search filters are for:",
+                options: [
+                    "Narrowing results based on criteria",
+                    "Broadening results",
+                    "Avoiding search",
+                    "Limiting tools"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Study skills include:",
+                options: [
+                    "Time management",
+                    "Only reading",
+                    "Only writing",
+                    "Only memorizing"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Why are study skills important?",
+                options: [
+                    "To learn efficiently",
+                    "To avoid learning",
+                    "To limit retention",
+                    "To increase stress"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Time management in study skills includes:",
+                options: [
+                    "Using a planner",
+                    "Avoiding schedules",
+                    "Ignoring priorities",
+                    "Limiting breaks"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Active reading involves:",
+                options: [
+                    "Highlighting key points",
+                    "Passive reading",
+                    "Avoiding questions",
+                    "Ignoring summaries"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Note-taking methods include:",
+                options: [
+                    "Cornell method",
+                    "Only bullet points",
+                    "Only mind mapping",
+                    "No methods"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Test preparation includes:",
+                options: [
+                    "Practice tests",
+                    "Cramming only",
+                    "Avoiding reviews",
+                    "No groups"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Memory techniques include:",
+                options: [
+                    "Mnemonic devices",
+                    "Only repetition",
+                    "Only cramming",
+                    "No techniques"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Critical thinking in study skills is:",
+                options: [
+                    "Analyzing information",
+                    "Memorizing only",
+                    "Avoiding analysis",
+                    "Ignoring logic"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Research skills include:",
+                options: [
+                    "Formulating research questions",
+                    "Avoiding questions",
+                    "Only reading",
+                    "Only writing"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Information gathering in research skills involves:",
+                options: [
+                    "Using various sources",
+                    "Avoiding sources",
+                    "Only books",
+                    "Only journals"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Data analysis in research skills includes:",
+                options: [
+                    "Statistical analysis",
+                    "Avoiding data",
+                    "Only qualitative",
+                    "Only quantitative"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Academic writing in research skills requires:",
+                options: [
+                    "Clear and concise language",
+                    "Informal language",
+                    "Slang",
+                    "No structure"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Referencing and citation in research skills:",
+                options: [
+                    "Acknowledge sources",
+                    "Ignore sources",
+                    "Plagiarize",
+                    "Avoid references"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Ethical considerations in research include:",
+                options: [
+                    "Informed consent",
+                    "Ignoring ethics",
+                    "Fabricating data",
+                    "Plagiarism"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "From module 4, what is the purpose of referencing?",
+                options: [
+                    "To give credit to original authors",
+                    "To plagiarize",
+                    "To avoid sources",
+                    "To limit citations"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Citation styles include:",
+                options: [
+                    "APA, MLA, Chicago",
+                    "Only APA",
+                    "Only MLA",
+                    "Only Chicago"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "APA style is commonly used in:",
+                options: [
+                    "Social sciences",
+                    "Humanities",
+                    "History",
+                    "Medicine"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "MLA style is commonly used in:",
+                options: [
+                    "Humanities",
+                    "Social sciences",
+                    "Sciences",
+                    "Business"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Chicago style is commonly used in:",
+                options: [
+                    "History and publishing",
+                    "Social sciences",
+                    "Sciences",
+                    "Medicine"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "In-text citations are:",
+                options: [
+                    "Brief references within the text",
+                    "Full references",
+                    "Only in bibliography",
+                    "Avoided"
+                ],
+                correctAnswer: 0
+            },
+            // Batch F (Questions 126-150)
+            {
+                question: "Reference list is:",
+                options: [
+                    "Complete list of sources at the end",
+                    "In-text citations",
+                    "Avoided",
+                    "Only for books"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Plagiarism is:",
+                options: [
+                    "Using others' work without credit",
+                    "Proper citation",
+                    "Referencing",
+                    "Ethical use"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Consequences of plagiarism include:",
+                options: [
+                    "Academic penalties",
+                    "Rewards",
+                    "Praise",
+                    "No effect"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "To avoid plagiarism, one should:",
+                options: [
+                    "Cite sources properly",
+                    "Copy without credit",
+                    "Paraphrase without citation",
+                    "Ignore references"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Paraphrasing is:",
+                options: [
+                    "Rewriting in own words with citation",
+                    "Copying verbatim",
+                    "Without citation",
+                    "Plagiarism"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Quoting is:",
+                options: [
+                    "Using exact words with quotation marks",
+                    "Paraphrasing",
+                    "Without citation",
+                    "Plagiarism"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Summarizing is:",
+                options: [
+                    "Brief overview with citation",
+                    "Copying",
+                    "Without citation",
+                    "Plagiarism"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Common knowledge:",
+                options: [
+                    "Does not require citation",
+                    "Requires citation",
+                    "Is plagiarism",
+                    "Is quoting"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Turnitin is a tool for:",
+                options: [
+                    "Detecting plagiarism",
+                    "Writing essays",
+                    "Citing sources",
+                    "Researching"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Reference management software includes:",
+                options: [
+                    "Zotero, Mendeley",
+                    "Only Word",
+                    "Only Excel",
+                    "Only PowerPoint"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Zotero is:",
+                options: [
+                    "A reference manager",
+                    "A search engine",
+                    "A database",
+                    "A library"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Mendeley is:",
+                options: [
+                    "A reference manager",
+                    "A search engine",
+                    "A database",
+                    "A library"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "EndNote is:",
+                options: [
+                    "A reference manager",
+                    "A search engine",
+                    "A database",
+                    "A library"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Benefits of reference managers include:",
+                options: [
+                    "Organizing references",
+                    "Writing essays",
+                    "Researching",
+                    "Reading"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "From module 5, what is academic integrity?",
+                options: [
+                    "Honesty in academic work",
+                    "Cheating",
+                    "Plagiarism",
+                    "Fabrication"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Principles of academic integrity include:",
+                options: [
+                    "Honesty, trust, fairness",
+                    "Cheating, lying, stealing",
+                    "Plagiarism, fabrication",
+                    "Collusion, duplication"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Academic misconduct includes:",
+                options: [
+                    "Plagiarism, cheating",
+                    "Honesty, trust",
+                    "Fairness, respect",
+                    "Responsibility"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Cheating is:",
+                options: [
+                    "Using unauthorized materials",
+                    "Proper citation",
+                    "Referencing",
+                    "Ethical use"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Fabrication is:",
+                options: [
+                    "Making up data",
+                    "Proper research",
+                    "Ethical conduct",
+                    "Honesty"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Collusion is:",
+                options: [
+                    "Unauthorized collaboration",
+                    "Group work",
+                    "Proper citation",
+                    "Ethical use"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Duplication is:",
+                options: [
+                    "Submitting same work twice",
+                    "Original work",
+                    "Proper citation",
+                    "Ethical use"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Consequences of academic misconduct include:",
+                options: [
+                    "Expulsion",
+                    "Rewards",
+                    "Praise",
+                    "No effect"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "To maintain academic integrity, students should:",
+                options: [
+                    "Cite sources properly",
+                    "Plagiarize",
+                    "Cheat",
+                    "Fabricate"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Institutions promote academic integrity through:",
+                options: [
+                    "Honor codes",
+                    "Encouraging cheating",
+                    "Ignoring plagiarism",
+                    "Rewarding misconduct"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Faculty role in academic integrity includes:",
+                options: [
+                    "Educating students",
+                    "Ignoring misconduct",
+                    "Encouraging cheating",
+                    "Rewarding plagiarism"
+                ],
+                correctAnswer: 0
+            },
+            // Batch G (Questions 151-175)
+            {
+                question: "Students' role in academic integrity includes:",
+                options: [
+                    "Upholding honesty",
+                    "Cheating",
+                    "Plagiarizing",
+                    "Fabricating"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "From module 6, what is critical thinking?",
+                options: [
+                    "Analyzing information objectively",
+                    "Memorizing facts",
+                    "Accepting information without question",
+                    "Ignoring evidence"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Importance of critical thinking includes:",
+                options: [
+                    "Making informed decisions",
+                    "Following others blindly",
+                    "Accepting biases",
+                    "Ignoring logic"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Elements of critical thinking include:",
+                options: [
+                    "Analysis, evaluation, inference",
+                    "Only analysis",
+                    "Only evaluation",
+                    "Only inference"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Analysis in critical thinking is:",
+                options: [
+                    "Breaking down information",
+                    "Accepting as is",
+                    "Ignoring parts",
+                    "Memorizing"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Evaluation in critical thinking is:",
+                options: [
+                    "Assessing credibility",
+                    "Accepting without check",
+                    "Ignoring sources",
+                    "Memorizing"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Inference in critical thinking is:",
+                options: [
+                    "Drawing conclusions",
+                    "Jumping to conclusions",
+                    "Ignoring evidence",
+                    "Memorizing"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Explanation in critical thinking is:",
+                options: [
+                    "Stating results clearly",
+                    "Being vague",
+                    "Ignoring reasons",
+                    "Memorizing"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Self-regulation in critical thinking is:",
+                options: [
+                    "Monitoring one's own thinking",
+                    "Ignoring biases",
+                    "Accepting flaws",
+                    "Memorizing"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Critical thinking skills include:",
+                options: [
+                    "Identifying biases",
+                    "Accepting biases",
+                    "Ignoring biases",
+                    "Memorizing"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Recognizing assumptions is part of:",
+                options: [
+                    "Critical thinking",
+                    "Memorizing",
+                    "Accepting information",
+                    "Ignoring logic"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Evaluating arguments is part of:",
+                options: [
+                    "Critical thinking",
+                    "Memorizing",
+                    "Accepting information",
+                    "Ignoring logic"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Drawing conclusions is part of:",
+                options: [
+                    "Critical thinking",
+                    "Memorizing",
+                    "Accepting information",
+                    "Ignoring logic"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Problem solving is part of:",
+                options: [
+                    "Critical thinking",
+                    "Memorizing",
+                    "Accepting information",
+                    "Ignoring logic"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Decision making is part of:",
+                options: [
+                    "Critical thinking",
+                    "Memorizing",
+                    "Accepting information",
+                    "Ignoring logic"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Barriers to critical thinking include:",
+                options: [
+                    "Cognitive biases",
+                    "Logic",
+                    "Evidence",
+                    "Reasoning"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Confirmation bias is:",
+                options: [
+                    "Favoring information that confirms beliefs",
+                    "Seeking contrary evidence",
+                    "Objective evaluation",
+                    "Logical thinking"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Emotional influences can:",
+                options: [
+                    "Hinder critical thinking",
+                    "Enhance objectivity",
+                    "Promote logic",
+                    "Support evidence"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Social pressures can:",
+                options: [
+                    "Affect critical thinking",
+                    "Enhance objectivity",
+                    "Promote logic",
+                    "Support evidence"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Lack of information can:",
+                options: [
+                    "Impair critical thinking",
+                    "Enhance objectivity",
+                    "Promote logic",
+                    "Support evidence"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "To improve critical thinking, one should:",
+                options: [
+                    "Question assumptions",
+                    "Accept everything",
+                    "Ignore evidence",
+                    "Avoid questions"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Seeking multiple perspectives helps:",
+                options: [
+                    "Critical thinking",
+                    "Biases",
+                    "Emotional influences",
+                    "Social pressures"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Evaluating evidence helps:",
+                options: [
+                    "Critical thinking",
+                    "Biases",
+                    "Emotional influences",
+                    "Social pressures"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Reflecting on one's thinking helps:",
+                options: [
+                    "Critical thinking",
+                    "Biases",
+                    "Emotional influences",
+                    "Social pressures"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "From module 7, what is digital literacy?",
+                options: [
+                    "Ability to use digital technology",
+                    "Only reading books",
+                    "Only writing",
+                    "Only speaking"
+                ],
+                correctAnswer: 0
+            },
+            // Batch H (Questions 176-200)
+            {
+                question: "Components of digital literacy include:",
+                options: [
+                    "Technical skills, critical thinking",
+                    "Only technical",
+                    "Only critical",
+                    "Only social"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Technical skills in digital literacy include:",
+                options: [
+                    "Using software and hardware",
+                    "Only thinking",
+                    "Only evaluating",
+                    "Only creating"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Critical thinking in digital literacy involves:",
+                options: [
+                    "Evaluating online information",
+                    "Only using tools",
+                    "Only creating content",
+                    "Only sharing"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Communication in digital literacy includes:",
+                options: [
+                    "Using digital tools to communicate",
+                    "Only speaking",
+                    "Only writing",
+                    "Only listening"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Creativity in digital literacy involves:",
+                options: [
+                    "Creating digital content",
+                    "Only consuming",
+                    "Only evaluating",
+                    "Only sharing"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Ethical use in digital literacy includes:",
+                options: [
+                    "Respecting copyright",
+                    "Ignoring laws",
+                    "Plagiarizing",
+                    "Hacking"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Safety and privacy in digital literacy involve:",
+                options: [
+                    "Protecting personal information",
+                    "Sharing passwords",
+                    "Ignoring threats",
+                    "Clicking unknown links"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Importance of digital literacy includes:",
+                options: [
+                    "Participation in digital world",
+                    "Avoiding technology",
+                    "Limiting access",
+                    "Ignoring trends"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Digital literacy empowers individuals by:",
+                options: [
+                    "Enhancing skills for digital age",
+                    "Limiting opportunities",
+                    "Reducing access",
+                    "Ignoring technology"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Digital literacy supports education by:",
+                options: [
+                    "Facilitating online learning",
+                    "Avoiding online tools",
+                    "Limiting resources",
+                    "Ignoring digital resources"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Digital literacy supports employment by:",
+                options: [
+                    "Providing skills for jobs",
+                    "Limiting job opportunities",
+                    "Ignoring digital skills",
+                    "Avoiding technology"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Digital literacy supports civic engagement by:",
+                options: [
+                    "Enabling participation in society",
+                    "Limiting participation",
+                    "Ignoring social issues",
+                    "Avoiding digital platforms"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Challenges to digital literacy include:",
+                options: [
+                    "Digital divide",
+                    "Equal access",
+                    "Universal skills",
+                    "No challenges"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Digital divide refers to:",
+                options: [
+                    "Gap between those with and without access",
+                    "Equal access",
+                    "Universal skills",
+                    "No gap"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "To promote digital literacy, institutions should:",
+                options: [
+                    "Provide training and resources",
+                    "Limit access",
+                    "Ignore needs",
+                    "Avoid technology"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Individuals can improve digital literacy by:",
+                options: [
+                    "Taking courses and practicing",
+                    "Avoiding technology",
+                    "Ignoring skills",
+                    "Limiting use"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "From module 8, what is information ethics?",
+                options: [
+                    "Moral principles governing information use",
+                    "Ignoring ethics",
+                    "Plagiarizing",
+                    "Hacking"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Principles of information ethics include:",
+                options: [
+                    "Privacy, accuracy, property, accessibility",
+                    "Only privacy",
+                    "Only accuracy",
+                    "Only property"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Privacy in information ethics means:",
+                options: [
+                    "Protecting personal information",
+                    "Sharing without consent",
+                    "Ignoring confidentiality",
+                    "Hacking"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Accuracy in information ethics means:",
+                options: [
+                    "Ensuring information is correct",
+                    "Spreading misinformation",
+                    "Ignoring facts",
+                    "Fabricating data"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Property in information ethics means:",
+                options: [
+                    "Respecting intellectual property",
+                    "Plagiarizing",
+                    "Ignoring copyright",
+                    "Stealing ideas"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Accessibility in information ethics means:",
+                options: [
+                    "Ensuring equitable access to information",
+                    "Limiting access",
+                    "Creating barriers",
+                    "Ignoring needs"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Ethical issues in information include:",
+                options: [
+                    "Plagiarism, censorship, surveillance",
+                    "Only plagiarism",
+                    "Only censorship",
+                    "Only surveillance"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Plagiarism is an ethical issue because it:",
+                options: [
+                    "Violates intellectual property",
+                    "Respects authors",
+                    "Promotes honesty",
+                    "Supports creativity"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Censorship is an ethical issue because it:",
+                options: [
+                    "Limits freedom of information",
+                    "Promotes access",
+                    "Supports diversity",
+                    "Encourages expression"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Surveillance is an ethical issue because it:",
+                options: [
+                    "Invades privacy",
+                    "Protects privacy",
+                    "Ensures safety",
+                    "Promotes trust"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "To promote information ethics, individuals should:",
+                options: [
+                    "Cite sources properly",
+                    "Plagiarize",
+                    "Ignore copyright",
+                    "Share without permission"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Institutions promote information ethics through:",
+                options: [
+                    "Policies and education",
+                    "Ignoring ethics",
+                    "Encouraging plagiarism",
+                    "Supporting censorship"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "Society benefits from information ethics by:",
+                options: [
+                    "Fostering trust and innovation",
+                    "Promoting dishonesty",
+                    "Limiting access",
+                    "Ignoring rights"
+                ],
+                correctAnswer: 0
+            },
+            {
+                question: "In conclusion, information literacy is essential for:",
+                options: [
+                    "Success in digital age",
+                    "Only academics",
+                    "Only employment",
+                    "Only personal life"
+                ],
+                correctAnswer: 0
+            }
+        ];
+
+       // Quiz state
+let currentQuestionIndex = 0;
+let userAnswers = new Array(quizData.length).fill(null);
+let score = 0;
+let quizSubmitted = false;
+let currentBatch = 'all';
+
+// DOM elements
+const questionNumberElement = document.getElementById('question-number');
+const questionTextElement = document.getElementById('question-text');
+const optionsContainer = document.getElementById('options-container');
+const prevButton = document.getElementById('prev-btn');
+const nextButton = document.getElementById('next-btn');
+const submitButton = document.getElementById('submit-btn');
+const progressBar = document.getElementById('progress-bar');
+const currentQuestionElement = document.getElementById('current-question');
+const totalQuestionsElement = document.getElementById('total-questions');
+const scoreElement = document.getElementById('score');
+const maxScoreElement = document.getElementById('max-score');
+const resultsContainer = document.getElementById('results-container');
+const finalScoreElement = document.getElementById('final-score');
+const correctCountElement = document.getElementById('correct-count');
+const incorrectCountElement = document.getElementById('incorrect-count');
+const percentageElement = document.getElementById('percentage');
+const resultMessageElement = document.getElementById('result-message');
+const reviewAnswersElement = document.getElementById('review-answers');
+const restartButton = document.getElementById('restart-btn');
+const batchButtons = document.querySelectorAll('.batch-btn');
+
+// Save quiz state to localStorage
+function saveQuizState() {
+    const quizState = {
+        currentQuestionIndex: currentQuestionIndex,
+        userAnswers: userAnswers,
+        score: score,
+        quizSubmitted: quizSubmitted
+    };
+    localStorage.setItem('ilsVirusQuizState', JSON.stringify(quizState));
+}
+
+// Load quiz state from localStorage
+function loadQuizState() {
+    const savedState = localStorage.getItem('ilsVirusQuizState');
+    if (savedState) {
+        const quizState = JSON.parse(savedState);
+        currentQuestionIndex = quizState.currentQuestionIndex || 0;
+        userAnswers = quizState.userAnswers || new Array(quizData.length).fill(null);
+        score = quizState.score || 0;
+        quizSubmitted = quizState.quizSubmitted || false;
+        
+        // Update score display
+        scoreElement.textContent = score;
+        
+        // If quiz was already submitted, show results
+        if (quizSubmitted) {
+            showResults();
+        }
+    }
+}
+
+// Find next unanswered question
+function findNextUnansweredQuestion() {
+    for (let i = 0; i < userAnswers.length; i++) {
+        if (userAnswers[i] === null) {
+            return i;
+        }
+    }
+    return currentQuestionIndex; // Return current if all answered
+}
+
+// Show results
+function showResults() {
+    // Calculate results
+    const correctCount = score;
+    const incorrectCount = quizData.length - score;
+    const percentage = ((score / quizData.length) * 100).toFixed(1);
+    
+    // Update results display
+    finalScoreElement.textContent = `${score}/${quizData.length}`;
+    correctCountElement.textContent = correctCount;
+    incorrectCountElement.textContent = incorrectCount;
+    percentageElement.textContent = percentage;
+    
+    // Set result message based on score
+    if (percentage >= 80) {
+        resultMessageElement.textContent = "Excellent! You have a strong understanding of information literacy.";
+    } else if (percentage >= 60) {
+        resultMessageElement.textContent = "Good job! You have a solid foundation in information literacy.";
+    } else if (percentage >= 40) {
+        resultMessageElement.textContent = "Not bad! Review the concepts to improve your understanding.";
+    } else {
+        resultMessageElement.textContent = "Keep studying! Review the material and try again.";
+    }
+    
+    // Generate review section
+    generateReviewSection();
+    
+    // Show results container
+    resultsContainer.style.display = 'block';
+}
+
+// Initialize quiz
+function initQuiz() {
+    totalQuestionsElement.textContent = quizData.length;
+    maxScoreElement.textContent = quizData.length;
+    
+    // Load saved state
+    loadQuizState();
+    
+    // Find next unanswered question if not submitted
+    if (!quizSubmitted) {
+        const nextUnanswered = findNextUnansweredQuestion();
+        currentQuestionIndex = nextUnanswered;
+    }
+    
+    updateProgressBar();
+    showQuestion(currentQuestionIndex);
+    updateNavigationButtons();
+    
+    // Set up batch selection
+    batchButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const batch = button.getAttribute('data-batch');
+            selectBatch(batch);
+        });
+    });
+    
+    // Set up event listeners
+    prevButton.addEventListener('click', goToPreviousQuestion);
+    nextButton.addEventListener('click', goToNextQuestion);
+    submitButton.addEventListener('click', submitQuiz);
+    restartButton.addEventListener('click', restartQuiz);
+}
+
+// Batch selection
+function selectBatch(batch) {
+    currentBatch = batch;
+    
+    // Update active button
+    batchButtons.forEach(button => {
+        if (button.getAttribute('data-batch') === batch) {
+            button.classList.add('active');
+        } else {
+            button.classList.remove('active');
+        }
+    });
+    
+    // Reset to first question in batch
+    if (batch === 'all') {
+        currentQuestionIndex = 0;
+    } else {
+        // Determine the starting index for each batch
+        const batchRanges = {
+            'A': [0, 24],
+            'B': [25, 49],
+            'C': [50, 74],
+            'D': [75, 99],
+            'E': [100, 124],
+            'F': [125, 149],
+            'G': [150, 174],
+            'H': [175, 199]
+        };
+        
+        currentQuestionIndex = batchRanges[batch][0];
+    }
+    
+    // Clear saved state when changing batches
+    localStorage.removeItem('ilsVirusQuizState');
+    userAnswers = new Array(quizData.length).fill(null);
+    score = 0;
+    quizSubmitted = false;
+    scoreElement.textContent = '0';
+    
+    showQuestion(currentQuestionIndex);
+    updateNavigationButtons();
+    updateProgressBar();
+    updateScore();
+}
+
+// Show current question with immediate feedback
+function showQuestion(index) {
+    const question = quizData[index];
+    questionNumberElement.textContent = index + 1;
+    questionTextElement.textContent = question.question;
+    
+    // Clear previous options
+    optionsContainer.innerHTML = '';
+    
+    // Create options
+    question.options.forEach((option, optionIndex) => {
+        const optionElement = document.createElement('div');
+        optionElement.classList.add('option');
+        
+        // Check if this option was previously selected
+        const isSelected = userAnswers[index] === optionIndex;
+        const isCorrectAnswer = optionIndex === question.correctAnswer;
+        
+        if (isSelected) {
+            optionElement.classList.add('selected');
+        }
+        
+        // Show correct/incorrect answers immediately when user has answered
+        if (userAnswers[index] !== null) {
+            if (isCorrectAnswer) {
+                optionElement.classList.add('correct');
+            } else if (isSelected && !isCorrectAnswer) {
+                optionElement.classList.add('incorrect');
+            }
+        }
+        
+        optionElement.textContent = option;
+        
+        // Only allow selection if question hasn't been answered yet
+        if (userAnswers[index] === null) {
+            optionElement.addEventListener('click', () => selectOption(optionIndex));
+        }
+        
+        optionsContainer.appendChild(optionElement);
+    });
+    
+    // Add answer explanation if user has answered this question
+    if (userAnswers[index] !== null) {
+        const explanationElement = document.createElement('div');
+        explanationElement.classList.add('answer-explanation');
+        explanationElement.style.marginTop = '15px';
+        explanationElement.style.padding = '10px';
+        explanationElement.style.backgroundColor = '#f8f9fa';
+        explanationElement.style.borderRadius = '5px';
+        explanationElement.style.borderLeft = '4px solid var(--primary-color)';
+        
+        const correctOption = question.options[question.correctAnswer];
+        const optionLetter = String.fromCharCode(65 + question.correctAnswer); // A, B, C, D
+        
+        explanationElement.innerHTML = `
+            <strong>Correct Answer:</strong> ${optionLetter}. ${correctOption}
+        `;
+        
+        optionsContainer.appendChild(explanationElement);
+    }
+    
+    // Update current question display
+    currentQuestionElement.textContent = index + 1;
+}
+
+// Select an option with immediate feedback and auto-save
+function selectOption(optionIndex) {
+    if (quizSubmitted || userAnswers[currentQuestionIndex] !== null) return;
+    
+    userAnswers[currentQuestionIndex] = optionIndex;
+    
+    // Update score immediately
+    updateScore();
+    
+    // Save state after each answer
+    saveQuizState();
+    
+    // Re-render the question to show feedback
+    showQuestion(currentQuestionIndex);
+    
+    // Auto-advance to next unanswered question after a short delay
+    setTimeout(() => {
+        const nextUnanswered = findNextUnansweredQuestion();
+        if (nextUnanswered !== currentQuestionIndex) {
+            currentQuestionIndex = nextUnanswered;
+            showQuestion(currentQuestionIndex);
+            updateNavigationButtons();
+            updateProgressBar();
+        }
+    }, 4000);
+}
+
+// Update score
+function updateScore() {
+    score = 0;
+    for (let i = 0; i < quizData.length; i++) {
+        if (userAnswers[i] === quizData[i].correctAnswer) {
+            score++;
+        }
+    }
+    scoreElement.textContent = score;
+}
+
+// Go to previous question
+function goToPreviousQuestion() {
+    if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        showQuestion(currentQuestionIndex);
+        updateNavigationButtons();
+        updateProgressBar();
+        saveQuizState();
+    }
+}
+
+// Go to next question
+function goToNextQuestion() {
+    if (currentQuestionIndex < quizData.length - 1) {
+        currentQuestionIndex++;
+        showQuestion(currentQuestionIndex);
+        updateNavigationButtons();
+        updateProgressBar();
+        saveQuizState();
+    }
+}
+
+// Update navigation buttons
+function updateNavigationButtons() {
+    prevButton.disabled = currentQuestionIndex === 0;
+    
+    if (currentQuestionIndex === quizData.length - 1) {
+        nextButton.style.display = 'none';
+        submitButton.style.display = 'inline-block';
+    } else {
+        nextButton.style.display = 'inline-block';
+        submitButton.style.display = 'none';
+    }
+    
+    // Enable submit button only if all questions are answered
+    const allAnswered = userAnswers.every(answer => answer !== null);
+    submitButton.disabled = !allAnswered;
+}
+
+// Update progress bar
+function updateProgressBar() {
+    const progress = ((currentQuestionIndex + 1) / quizData.length) * 100;
+    progressBar.style.width = `${progress}%`;
+}
+
+// Submit quiz
+function submitQuiz() {
+    quizSubmitted = true;
+    updateScore();
+    saveQuizState();
+    showResults();
+    
+    // Scroll to results
+    resultsContainer.scrollIntoView({ behavior: 'smooth' });
+}
+
+// Generate review section
+function generateReviewSection() {
+    reviewAnswersElement.innerHTML = '';
+    
+    for (let i = 0; i < quizData.length; i++) {
+        const question = quizData[i];
+        const userAnswer = userAnswers[i];
+        const isCorrect = userAnswer === question.correctAnswer;
+        
+        const reviewItem = document.createElement('div');
+        reviewItem.classList.add('review-item');
+        
+        const questionElement = document.createElement('div');
+        questionElement.classList.add('review-question');
+        questionElement.textContent = `${i + 1}. ${question.question}`;
+        
+        const userAnswerElement = document.createElement('div');
+        userAnswerElement.classList.add('review-answer');
+        userAnswerElement.innerHTML = `<strong>Your answer:</strong> ${
+            userAnswer !== null ? question.options[userAnswer] : 'Not answered'
+        }`;
+        
+        if (!isCorrect && userAnswer !== null) {
+            userAnswerElement.classList.add('incorrect-answer');
+        }
+        
+        const correctAnswerElement = document.createElement('div');
+        correctAnswerElement.classList.add('review-answer', 'correct-answer');
+        correctAnswerElement.innerHTML = `<strong>Correct answer:</strong> ${question.options[question.correctAnswer]}`;
+        
+        reviewItem.appendChild(questionElement);
+        reviewItem.appendChild(userAnswerElement);
+        
+        if (!isCorrect || userAnswer === null) {
+            reviewItem.appendChild(correctAnswerElement);
+        }
+        
+        reviewAnswersElement.appendChild(reviewItem);
+    }
+}
+
+// Restart quiz
+function restartQuiz() {
+    currentQuestionIndex = 0;
+    userAnswers = new Array(quizData.length).fill(null);
+    score = 0;
+    quizSubmitted = false;
+    
+    // Clear saved state
+    localStorage.removeItem('ilsVirusQuizState');
+    
+    scoreElement.textContent = '0';
+    resultsContainer.style.display = 'none';
+    
+    showQuestion(currentQuestionIndex);
+    updateNavigationButtons();
+    updateProgressBar();
+    updateScore();
+}
+
+// Initialize the quiz when the page loads
+document.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>
